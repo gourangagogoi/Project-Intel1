@@ -9,7 +9,7 @@ def main():
         raise RuntimeError("KAFKA_BROKER env var not set")
 
     consumer = KafkaConsumer(
-        "agentflow",
+        "aiagent",
         bootstrap_servers=broker,
         value_deserializer=lambda x: json.loads(x.decode())
     )

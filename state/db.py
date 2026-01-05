@@ -1,7 +1,7 @@
 import sqlite3
 import os
 
-DB_PATH = os.getenv("STATE_DB", "/data/agentflowx.db")
+DB_PATH = os.getenv("STATE_DB", "/data/AI-AGENT.db")
 
 conn = sqlite3.connect(DB_PATH, check_same_thread=False)
 cursor = conn.cursor()

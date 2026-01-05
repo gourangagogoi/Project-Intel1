@@ -20,4 +20,4 @@ def get_producer():
 
 def submit_flow(flow: dict):
     producer = get_producer()
-    producer.send("agentflow", flow)
+    producer.send("aiagent", flow)

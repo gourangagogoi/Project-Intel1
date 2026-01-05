@@ -1,68 +1,88 @@
+
 # AI Agent Framework
 
-A **minimal AI Agent Framework** built to explore how **agentic workflows** are orchestrated in a **distributed system**.
+A minimal AI Agent Framework focused on understanding **agent orchestration** and **event-driven backend design**.
 
-This project intentionally avoids existing agent frameworks (CrewAI, AutoGen, n8n) and focuses on **first-principles system design** using **Kafka** and **containerized services**.
+This project avoids existing agent libraries and builds the core mechanics from first principles using Kafka and containerized services.
 
 ---
 
 ## Overview
 
-The framework accepts workflows as a **sequence of steps**.  
-Each step is routed **asynchronously** to an executor through Kafka.
+Workflows are submitted as a list of steps and published into Kafka for asynchronous orchestration.
 
-Client → API → Kafka → Orchestrator → Executors → State
+```
 
-yaml
-Copy code
+Client → API → Kafka → (Orchestrator → Executors)
 
-The emphasis is on **message flow and service boundaries**, not UI or prompt engineering.
+````
 
----
-
-## Features
-
-- Workflow submission via REST API  
-- Kafka-based orchestration  
-- Clear separation of API, orchestration, and execution  
-- Dockerized setup with no local dependencies  
-- Simple execution state tracking  
+The API and messaging backbone are fully operational.  
+Worker services are implemented but currently disabled during lifecycle stabilization.
 
 ---
 
-## How to Run
+## What Works
 
-### Requirements
-
-- Docker Desktop  
-- *(No local Python, Kafka, or other dependencies required)*
+- REST API for workflow submission
+- Request validation and schema enforcement
+- Kafka-based event publishing
+- Fully Dockerized setup (no local dependencies)
 
 ---
 
-### Setup & Start
+## How to Run (Dev Mode)
+
+**Requirements:** Docker Desktop
 
 ```bash
-git clone <your-repo-url>
 cd ai-agent-framework
+````
 
+```bash
 echo "KAFKA_BROKER=kafka:9092" > .env
-echo "STATE_DB=/data/agentflowx.db" >> .env
+echo "STATE_DB=/data/AI-AGENT.db" >> .env
+```
 
+```bash
 docker compose up --build
-API Docs
-Open in browser:
+```
 
-bash
-Copy code
+Open:
+
+```
 http://localhost:8000/docs
-Submitting a Workflow
-bash
-Copy code
+```
+
+> Only the API, Kafka, and Zookeeper services are expected to be running.
+
+---
+
+## Submit a Workflow
+
+```bash
 curl -X POST http://localhost:8000/run \
-  -H "Content-Type: application/json" \
-  -d '{
-    "steps": [
-      { "name": "search", "executor": "tool" },
-      { "name": "analyze", "executor": "ml" }
-    ]
-  }'
+-H "Content-Type: application/json" \
+-d '{
+  "steps": [
+    { "name": "search", "executor": "tool" }
+  ]
+}'
+```
+
+A `200 OK` response confirms successful submission.
+
+---
+
+## Status
+
+Orchestrator and executor services are implemented but intentionally disabled while stabilizing long-running consumers.
+
+---
+
+## Intent
+
+This project demonstrates **how agent frameworks are designed internally**, not how they are consumed.
+
+```
+
