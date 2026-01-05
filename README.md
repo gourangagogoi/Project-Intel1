@@ -1,56 +1,68 @@
-AI Agent Framework
+# AI Agent Framework
 
-This project is a minimal AI Agent Framework built to understand how agentic workflows are orchestrated in a distributed system.
+A **minimal AI Agent Framework** built to explore how **agentic workflows** are orchestrated in a **distributed system**.
 
-Instead of using existing agent libraries (CrewAI, AutoGen, n8n), everything is built from first principles using Kafka-based messaging and service separation.
+This project intentionally avoids existing agent frameworks (CrewAI, AutoGen, n8n) and focuses on **first-principles system design** using **Kafka** and **containerized services**.
 
-The focus is on architecture and execution flow, not UI or prompt engineering.
+---
 
-What it does
+## Overview
 
-Accepts workflows as a list of steps
+The framework accepts workflows as a **sequence of steps**.  
+Each step is routed **asynchronously** to an executor through Kafka.
 
-Publishes workflow events through Kafka
-
-Routes steps to executor services
-
-Tracks execution state
-
-Runs fully inside Docker
-
-How it works (conceptually)
 Client → API → Kafka → Orchestrator → Executors → State
 
+yaml
+Copy code
 
-Each component is isolated and communicates only via messages.
+The emphasis is on **message flow and service boundaries**, not UI or prompt engineering.
 
-How to run
-Requirements
+---
 
-Docker Desktop
-(No local Python, Kafka, or dependencies needed)
+## Features
 
-Steps
-git clone <repo-url>
+- Workflow submission via REST API  
+- Kafka-based orchestration  
+- Clear separation of API, orchestration, and execution  
+- Dockerized setup with no local dependencies  
+- Simple execution state tracking  
+
+---
+
+## How to Run
+
+### Requirements
+
+- Docker Desktop  
+- *(No local Python, Kafka, or other dependencies required)*
+
+---
+
+### Setup & Start
+
+```bash
+git clone <your-repo-url>
 cd ai-agent-framework
 
 echo "KAFKA_BROKER=kafka:9092" > .env
 echo "STATE_DB=/data/agentflowx.db" >> .env
 
 docker compose up --build
+API Docs
+Open in browser:
 
-
-Open:
-
+bash
+Copy code
 http://localhost:8000/docs
-
-Submitting a workflow (Example)
+Submitting a Workflow
+bash
+Copy code
 curl -X POST http://localhost:8000/run \
--H "Content-Type: application/json" \
--d '{
-  "steps": [
-    { "name": "search", "executor": "tool" },
-    { "name": "analyze", "executor": "ml" }
-  ]
-}'
- 
+  -H "Content-Type: application/json" \
+  -d '{
+    "steps": [
+      { "name": "search", "executor": "tool" },
+      { "name": "analyze", "executor": "ml" }
+    ]
+  }'
